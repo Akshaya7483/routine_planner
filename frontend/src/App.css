@@ -1,0 +1,324 @@
+:root {
+  --bg: #f3f1ec;
+  --ink: #2a2a2a;
+  --muted: #6f6f6f;
+  --line: #d8d8d8;
+  --care: #fdecef;
+  --fitness: #eef6f1;
+  --learn: #eef3fb;
+  --career: #fdf6e9;
+  --growth: #f0eef8;
+  --note: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --radius: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.header-left h1 {
+  font-family: 'Georgia', serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.tagline {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(0,0,0,0.05);
+  color: var(--ink);
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card Styles */
+.card {
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card.care { background: var(--care); }
+.card.fitness { background: var(--fitness); }
+.card.learn { background: var(--learn); }
+.card.career { background: var(--career); }
+.card.growth { background: var(--growth); }
+.card.note { background: var(--note); }
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Headings within Cards */
+.card h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px dashed rgba(0,0,0,0.1);
+  padding-bottom: 0.75rem;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.icon {
+  opacity: 0.7;
+}
+
+/* Sub-categories */
+.sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1rem 0 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* Habit Items */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  padding: 4px 0;
+}
+
+.item span {
+  flex: 1;
+  padding-right: 10px;
+}
+
+.checks {
+  display: flex;
+  gap: 4px;
+}
+
+/* Checkboxes */
+.box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.5);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.box:hover {
+  border-color: var(--ink);
+}
+
+.box.checked {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  position: relative;
+}
+
+.box.checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.box.today {
+  border-color: var(--ink);
+  border-width: 2px;
+}
+
+/* Mood Tracker */
+.moods {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #fff;
+}
+
+.circle:hover {
+  transform: scale(1.1);
+}
+
+.circle.selected {
+  border-color: var(--ink);
+  transform: scale(1.1);
+}
+
+/* Mood colors gradient effect */
+.mood-1.selected { background-color: #ffadad; }
+.mood-2.selected { background-color: #ffd6a5; }
+.mood-3.selected { background-color: #fdffb6; }
+.mood-4.selected { background-color: #caffbf; }
+.mood-5.selected { background-color: #9bf6ff; }
+
+/* One Line Input */
+.line-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+
+.line-input:focus {
+  border-bottom-color: var(--ink);
+}
+
+/* Weekly Tasks Grid */
+.todo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.todo-box {
+  background: rgba(255,255,255,0.6);
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-box.full-day {
+  /* Sunday often takes less space or stands out? */
+}
+
+.todo-box.today-box {
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+
+.todo-box strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.date-badge {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.todo-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  color: var(--ink);
+  line-height: 1.4;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .todo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .logout-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Georgia', serif;
+  color: var(--muted);
+  font-style: italic;
+}
