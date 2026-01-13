@@ -156,93 +156,103 @@ export default function Dashboard() {
         </button>
       </div>
 
-      <div className="grid">
-        {/* PERSONAL CARE */}
-        <div className="card care">
-          <h2><Sparkles size={18} className="icon" /> Personal Care</h2>
-          
-          {/* Grouped Rendering for Personal Care */}
-          {Object.entries(
-            getHabitsByCategory('Personal Care').reduce((acc, habit) => {
-              const key = habit.sub_category || 'Main';
-              if (!acc[key]) acc[key] = [];
-              acc[key].push(habit);
-              return acc;
-            }, {})
-          ).map(([sub, habits]) => (
-            <div key={sub} className="group-section">
-              {sub !== 'Main' && <div className="sub">{sub}</div>}
-              {habits.map(habit => (
-                <div className="item" key={habit.id}>
-                  <span>{habit.title}</span>
-                  <div className="checks">
-                    {weekDays.map(day => (
-                      <div 
-                        key={day.toString()} 
-                        className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
-                        onClick={() => toggleHabit(habit.id, day)}
-                        title={format(day, 'EEE')}
-                      ></div>
-                    ))}
+      <div className="dashboard-grid">
+        {/* LEFT COLUMN */}
+        <div className="column">
+          {/* PERSONAL CARE */}
+          <div className="card care">
+            <h2><Sparkles size={18} className="icon" /> Personal Care</h2>
+            
+            {/* Grouped Rendering for Personal Care */}
+            {Object.entries(
+              getHabitsByCategory('Personal Care').reduce((acc, habit) => {
+                const key = habit.sub_category || 'Main';
+                if (!acc[key]) acc[key] = [];
+                acc[key].push(habit);
+                return acc;
+              }, {})
+            ).map(([sub, habits]) => (
+              <div key={sub} className="group-section">
+                {sub !== 'Main' && <div className="sub">{sub}</div>}
+                {habits.map(habit => (
+                  <div className="item" key={habit.id}>
+                    <span>{habit.title}</span>
+                    <div className="checks">
+                      {weekDays.map(day => (
+                        <div 
+                          key={day.toString()} 
+                          className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
+                          onClick={() => toggleHabit(habit.id, day)}
+                          title={format(day, 'EEE')}
+                        ></div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-
-        {/* FITNESS */}
-        <div className="card fitness right">
-          <h2><Dumbbell size={18} className="icon" /> Fitness & Body</h2>
-          {getHabitsByCategory('Fitness & Body').map(habit => (
-            <div className="item" key={habit.id}>
-              <span>{habit.title}</span>
-              <div className="checks">
-                {weekDays.map(day => (
-                  <div 
-                    key={day.toString()} 
-                    className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
-                    onClick={() => toggleHabit(habit.id, day)}
-                  ></div>
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* SELF GROWTH */}
-        <div className="card growth right">
-          <h2><Sprout size={18} className="icon" /> Self Growth & Enjoyment</h2>
-          {getHabitsByCategory('Self Growth').map(habit => (
-            <div className="item" key={habit.id}>
-              <span>{habit.title}</span>
-              <div className="checks">
-                {weekDays.map(day => (
-                  <div 
-                    key={day.toString()} 
-                    className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
-                    onClick={() => toggleHabit(habit.id, day)}
-                  ></div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* MOOD */}
-        <div className="card note right">
-          <h2><Smile size={18} className="icon" /> Mood</h2>
-          <div className="moods">
-            {[1, 2, 3, 4, 5].map(m => (
-              <div 
-                key={m} 
-                className={`circle mood-${m} ${data.daily.mood >= m ? 'selected' : ''}`}
-                onClick={() => updateMood(m)}
-              ></div>
             ))}
           </div>
         </div>
 
+        {/* RIGHT COLUMN */}
+        <div className="column">
+          {/* FITNESS */}
+          <div className="card fitness">
+            <h2><Dumbbell size={18} className="icon" /> Fitness & Body</h2>
+            {getHabitsByCategory('Fitness & Body').map(habit => (
+              <div className="item" key={habit.id}>
+                <span>{habit.title}</span>
+                <div className="checks">
+                  {weekDays.map(day => (
+                    <div 
+                      key={day.toString()} 
+                      className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
+                      onClick={() => toggleHabit(habit.id, day)}
+                    ></div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* MOOD (Moved here) */}
+          <div className="card note">
+            <h2><Smile size={18} className="icon" /> Mood</h2>
+            <div className="moods">
+              {[1, 2, 3, 4, 5].map(m => (
+                <div 
+                  key={m} 
+                  className={`circle mood-${m} ${data.daily.mood >= m ? 'selected' : ''}`}
+                  onClick={() => updateMood(m)}
+                ></div>
+              ))}
+            </div>
+          </div>
+
+          {/* SELF GROWTH (Moved here) */}
+          <div className="card growth">
+            <h2><Sprout size={18} className="icon" /> Self Growth & Enjoyment</h2>
+            {getHabitsByCategory('Self Growth').map(habit => (
+              <div className="item" key={habit.id}>
+                <span>{habit.title}</span>
+                <div className="checks">
+                  {weekDays.map(day => (
+                    <div 
+                      key={day.toString()} 
+                      className={`box ${isCompleted(habit.id, day) ? 'checked' : ''} ${isSameDay(day, today) ? 'today' : ''}`}
+                      onClick={() => toggleHabit(habit.id, day)}
+                    ></div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </div>
+
+      {/* LEARNING & CAREER SPLIT ROW */}
+      <div className="split-row">
         {/* LEARNING */}
         <div className="card learn">
           <h2><Brain size={18} className="icon" /> Learning & Skills</h2>
@@ -280,7 +290,10 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
+      </div>
 
+      {/* FULL WIDTH BOTTOM SECTIONS */}
+      <div className="full-section">
         {/* ONE LINE */}
         <div className="card note full">
           <h2><PenTool size={18} className="icon" /> One line about today</h2>
@@ -312,7 +325,6 @@ export default function Dashboard() {
             ))}
           </div>
         </div>
-
       </div>
     </div>
   )
